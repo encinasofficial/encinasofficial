@@ -29,7 +29,10 @@
         }
 
         body {
+            /* Background pattern + light color */
             background-color: var(--light-bg);
+            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
             color: var(--text-main);
             line-height: 1.6;
         }
@@ -51,18 +54,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
+            padding: 12px 20px;
         }
 
-        .logo {
-            font-size: 1.5rem;
+        /* Company Logo styling */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
             font-weight: 800;
             color: var(--dark);
-            text-decoration: none;
             letter-spacing: -0.5px;
         }
 
-        .logo span { color: var(--primary); }
+        .logo-text span { color: var(--primary); }
 
         .nav-links {
             display: flex;
@@ -82,9 +98,10 @@
 
         /* --- Hero Section --- */
         .hero {
-            padding: 140px 20px 80px;
+            padding: 150px 20px 80px;
             text-align: center;
-            background: linear-gradient(180deg, #ffffff 0%, var(--light-bg) 100%);
+            background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 252, 0.8) 100%);
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .hero-container {
@@ -122,10 +139,13 @@
             display: flex;
             gap: 15px;
             justify-content: center;
+            flex-wrap: wrap;
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 12px 28px;
             border-radius: 8px;
             font-weight: 600;
@@ -148,6 +168,54 @@
         }
 
         .btn-insta:hover { background-color: #c12e5f; }
+
+        /* --- Quick Contact Info Bar --- */
+        .contact-bar {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px;
+        }
+
+        .contact-bar-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .contact-item div {
+            text-align: left;
+        }
+
+        .contact-item span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .contact-item a, .contact-item p {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-decoration: none;
+        }
 
         /* --- Services Section --- */
         .section {
@@ -236,7 +304,7 @@
         .link-realestate { color: var(--gold); }
         .link-affiliate { color: #10b981; }
 
-        /* --- Contact Form Section (Backend Integrated) --- */
+        /* --- Contact Form Section --- */
         .contact-section {
             background-color: var(--card-bg);
             border-radius: 16px;
@@ -244,7 +312,7 @@
             border: 1px solid #e2e8f0;
             box-shadow: 0 4px 20px rgba(0,0,0,0.03);
             max-width: 700px;
-            margin: 0 auto 80px;
+            margin: 0 auto;
         }
 
         .form-group {
@@ -303,35 +371,59 @@
         footer {
             background-color: var(--dark);
             color: #94a3b8;
-            padding: 40px 20px 20px;
-            text-align: center;
+            padding: 50px 20px 20px;
             font-size: 0.9rem;
         }
 
-        .footer-content {
+        .footer-container {
             max-width: 1100px;
-            margin: 0 auto 20px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
         }
 
-        .social-links {
-            margin: 15px 0;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .social-links a {
+        .footer-col h4 {
             color: white;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
             transition: color 0.2s;
         }
 
-        .social-links a:hover { color: var(--primary); }
+        .footer-col a:hover { color: white; }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.1rem; }
             .nav-links { display: none; }
             .contact-section { padding: 25px; }
+            .contact-bar-container { flex-direction: column; text-align: center; }
+            .contact-item { justify-content: center; }
         }
     </style>
 </head>
@@ -340,10 +432,14 @@
     <!-- Header / Navbar -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">ENCINAS<span>.</span></a>
+            <a href="#" class="logo-container">
+                <!-- REPLACE 'logo.png' WITH YOUR LOGO IMAGE URL -->
+                <!-- <img src="logo.png" alt="Encinas Logo" class="logo-img"> -->
+                <div class="logo-text">ENCINAS<span>.</span></div>
+            </a>
             <ul class="nav-links">
                 <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </header>
@@ -353,9 +449,9 @@
         <div class="hero-container">
             <span class="tagline">Official Hub</span>
             <h1>Digital Infrastructure, Luxury Real Estate & Performance Marketing</h1>
-            <p>Welcome to <strong>Encinas Official</strong>. We bridge the gap between custom technology solutions, luxury property investments in Dubai, and high-converting global performance marketing.</p>
+            <p>Welcome to <strong>Encinas Official</strong>. We bridge the gap between technology solutions, premium property investments in Dubai, and high-converting global campaign management.</p>
             <div class="btn-group">
-                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#contact" class="btn btn-primary"><i class="fa-envelope far"></i> Get In Touch</a>
                 <a href="https://instagram.com/encinas.official" target="_blank" class="btn btn-insta">
                     <i class="fab fa-instagram"></i> Follow @encinas.official
                 </a>
@@ -363,55 +459,86 @@
         </div>
     </section>
 
+    <!-- Quick Contact Info Bar -->
+    <div class="contact-bar">
+        <div class="contact-bar-container">
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <span>Official Email</span>
+                    <!-- REPLACE WITH YOUR EMAIL -->
+                    <a href="mailto:encinasofficial@gmail.com">encinasofficial@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <span>Contact Number</span>
+                    <!-- REPLACE WITH YOUR PHONE NUMBER -->
+                    <a href="tel:+971524021488">+971 52 402 1488</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <span>Location</span>
+                    <p>Dubai, United Arab Emirates</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Services Grid -->
     <section class="section" id="services">
         <div class="section-title">
-            <h2>Core Pillars</h2>
-            <p>Explore our main avenues of business and digital execution.</p>
+            <h2>Core Services</h2>
+            <p>Explore what we offer across technology, real estate, and digital growth.</p>
         </div>
 
         <div class="services-grid">
+            
             <div class="service-card">
                 <div>
                     <div class="icon-box icon-it"><i class="fa-solid fa-code"></i></div>
                     <h3>IT Services & Solutions</h3>
-                    <p>End-to-end web architecture, infrastructure configuration, custom scripts, and high-converting landing page development.</p>
+                    <p>End-to-end IT infrastructure, custom software engineering, landing page optimization, and web architecture built for performance.</p>
                 </div>
-                <a href="#contact" class="card-link link-it">Request Quote ➔</a>
+                <a href="#contact" class="card-link link-it">Inquire IT Services ➔</a>
             </div>
 
             <div class="service-card">
                 <div>
                     <div class="icon-box icon-realestate"><i class="fa-solid fa-building"></i></div>
                     <h3>Real Estate Dubai</h3>
-                    <p>Connecting investors with premium off-plan projects and luxury residential developments in Dubai, UAE.</p>
+                    <p>Connecting investors and buyers with high-ROI off-plan developments and luxury residential properties in Dubai, UAE.</p>
                 </div>
-                <a href="#contact" class="card-link link-realestate">Inquire Properties ➔</a>
+                <a href="#contact" class="card-link link-realestate">Explore Properties ➔</a>
             </div>
 
             <div class="service-card">
                 <div>
                     <div class="icon-box icon-affiliate"><i class="fa-solid fa-chart-line"></i></div>
                     <h3>Affiliate Network</h3>
-                    <p>Strategic traffic generation, international campaign design, and targeted lead generation across global geographies.</p>
+                    <p>Strategic traffic generation, international campaign design, and targeted lead generation across global markets.</p>
                 </div>
                 <a href="https://encinasofficial.github.io/kelloggs-nz-voucher/" target="_blank" class="card-link link-affiliate">Active Pre-Landers ➔</a>
             </div>
+
         </div>
     </section>
 
-    <!-- Contact Form Section (Backend Enabled) -->
+    <!-- Contact Form Section -->
     <section class="section" id="contact">
         <div class="section-title">
             <h2>Contact Us</h2>
-            <p>Fill out the form below to send an direct inquiry straight to our inbox.</p>
+            <p>Send an inquiry directly to our inbox.</p>
         </div>
 
         <div class="contact-section">
             <form id="contact-form">
-                <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY in Step 2 below -->
-                <input type="hidden" name="access_key" value="302e5923-eacd-4fe1-8e56-1d1f8fbe445f">
-                <input type="hidden" name="subject" value="New Website Inquiry from encinasofficial.com">
+                <!-- REPLACE YOUR Web3Forms Key Below -->
+                <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                <input type="hidden" name="subject" value="New Inquiry from encinasofficial.com">
                 <input type="checkbox" name="botcheck" style="display: none;">
 
                 <div class="form-group">
@@ -425,11 +552,16 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+971 50 000 0000">
+                </div>
+
+                <div class="form-group">
                     <label for="service">Service Interested In</label>
                     <select id="service" name="service" required>
                         <option value="IT Services">IT Services & Development</option>
                         <option value="Dubai Real Estate">Dubai Real Estate Investment</option>
-                        <option value="Affiliate Marketing">Affiliate Marketing & Traffic</option>
+                        <option value="Affiliate Marketing">Affiliate Marketing</option>
                         <option value="General Inquiry">General Inquiry</option>
                     </select>
                 </div>
@@ -447,17 +579,36 @@
 
     <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <p><strong>ENCINAS OFFICIAL</strong></p>
-            <div class="social-links">
-                <a href="https://instagram.com/encinasofficial" target="_blank"><i class="fab fa-instagram"></i></a>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>ENCINAS OFFICIAL</h4>
+                <p>Bridging technology, luxury investments, and performance marketing globally.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/encinasofficial" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
             </div>
-            <p>Dubai, United Arab Emirates</p>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#services">IT Services</a>
+                <a href="#services">Real Estate Dubai</a>
+                <a href="#services">Affiliate Marketing</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <p><i class="fa-solid fa-envelope"></i> contact@encinasofficial.com</p>
+                <p><i class="fa-solid fa-phone"></i> +971 50 123 4567</p>
+                <p><i class="fa-solid fa-location-dot"></i> Dubai, United Arab Emirates</p>
+            </div>
         </div>
-        <p>&copy; 2026 encinasofficial.com. All rights reserved.</p>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 encinasofficial.com. All rights reserved.</p>
+        </div>
     </footer>
 
-    <!-- Form Backend JavaScript Handling -->
+    <!-- Form Handling Script -->
     <script>
         const form = document.getElementById('contact-form');
         const result = document.getElementById('form-result');
@@ -483,7 +634,7 @@
                 let json = await response.json();
                 if (response.status == 200) {
                     result.style.color = "#10b981";
-                    result.innerHTML = "Success! Your message has been sent to our email.";
+                    result.innerHTML = "Success! Your message has been sent.";
                 } else {
                     result.style.color = "#ef4444";
                     result.innerHTML = json.message;
@@ -491,7 +642,7 @@
             })
             .catch(error => {
                 result.style.color = "#ef4444";
-                result.innerHTML = "Something went wrong! Please try again later.";
+                result.innerHTML = "Something went wrong! Please try again.";
             })
             .then(function() {
                 form.reset();
