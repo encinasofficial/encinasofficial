@@ -39,6 +39,18 @@
             overflow-x: hidden;
         }
 
+        /* --- Top Scroll Progress Bar --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--blue));
+            z-index: 1100;
+            transition: width 0.1s linear;
+        }
+
         /* --- Header --- */
         header {
             position: fixed;
@@ -46,15 +58,15 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(7, 11, 20, 0.82);
+            background: rgba(7, 11, 20, 0.78);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: background 0.3s ease, box-shadow 0.3s ease;
+            transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
         }
 
         header.scrolled {
             background: rgba(7, 11, 20, 0.96);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
         }
 
         .nav-container {
@@ -78,6 +90,12 @@
             width: auto;
             object-fit: contain;
             border-radius: 6px;
+            transition: transform 0.35s ease;
+        }
+
+        .logo-link:hover .logo-img,
+        .logo-link:hover .logo-fallback {
+            transform: scale(1.06) rotate(-2deg);
         }
 
         .logo-fallback {
@@ -92,6 +110,7 @@
             display: none;
             align-items: center;
             justify-content: center;
+            transition: transform 0.35s ease;
         }
 
         .logo-img.is-broken {
@@ -132,11 +151,30 @@
         }
 
         .nav-links a {
+            position: relative;
             color: rgba(255, 255, 255, 0.82);
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: color 0.2s ease;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:not(.nav-cta)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background: var(--gold-bright);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:not(.nav-cta):hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
         }
 
         .nav-links a:hover {
@@ -149,23 +187,59 @@
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.16);
             color: #ffffff !important;
+            transition: all 0.25s ease;
         }
 
         .nav-cta:hover {
             background: var(--gold);
             border-color: var(--gold);
             color: var(--ink) !important;
+            transform: translateY(-1px);
         }
 
         /* --- Hero --- */
         .hero {
             position: relative;
-            background: radial-gradient(circle at 80% 20%, rgba(200, 155, 60, 0.16), transparent 45%),
-                        radial-gradient(circle at 15% 75%, rgba(37, 99, 235, 0.22), transparent 50%),
-                        linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 100%);
+            background: linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 100%);
             color: #ffffff;
             padding: 152px 24px 96px;
             overflow: hidden;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .orb-gold {
+            width: 420px;
+            height: 420px;
+            top: -80px;
+            right: 8%;
+            background: radial-gradient(circle, rgba(200, 155, 60, 0.38), transparent 70%);
+            animation: driftGold 11s ease-in-out infinite alternate;
+        }
+
+        .orb-blue {
+            width: 460px;
+            height: 460px;
+            bottom: -120px;
+            left: 4%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+            animation: driftBlue 13s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftGold {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-35px, 28px) scale(1.1); }
+        }
+
+        @keyframes driftBlue {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -25px) scale(1.08); }
         }
 
         .hero-grid-bg {
@@ -188,6 +262,24 @@
             align-items: center;
         }
 
+        /* Hero Staggered Entrance */
+        @keyframes heroRise {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-anim-1 { opacity: 0; animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+        .hero-anim-2 { opacity: 0; animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards; }
+        .hero-anim-3 { opacity: 0; animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards; }
+        .hero-anim-4 { opacity: 0; animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards; }
+        .hero-anim-panel { opacity: 0; animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
+
         .eyebrow {
             display: inline-flex;
             align-items: center;
@@ -202,12 +294,6 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             margin-bottom: 22px;
-            animation: floatBadge 4s ease-in-out infinite;
-        }
-
-        @keyframes floatBadge {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
         }
 
         .hero h1 {
@@ -221,7 +307,16 @@
 
         .hero h1 em {
             font-style: italic;
-            color: var(--gold-bright);
+            background: linear-gradient(90deg, var(--gold-bright), #fff1c9, var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 5s linear infinite;
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
         }
 
         .hero p {
@@ -238,6 +333,8 @@
         }
 
         .btn {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -246,7 +343,7 @@
             font-weight: 700;
             font-size: 0.94rem;
             text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
             cursor: pointer;
         }
 
@@ -258,6 +355,10 @@
             background: linear-gradient(135deg, var(--gold-bright), var(--gold));
             color: var(--ink);
             box-shadow: 0 10px 24px rgba(200, 155, 60, 0.28);
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 14px 30px rgba(200, 155, 60, 0.42);
         }
 
         .btn-glass {
@@ -277,6 +378,12 @@
             border-radius: 20px;
             padding: 26px;
             backdrop-filter: blur(12px);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.3s ease, transform 0.35s ease;
+        }
+
+        .hero-panel:hover {
+            border-color: rgba(224, 182, 90, 0.35);
         }
 
         .division-tabs {
@@ -299,13 +406,22 @@
             font-weight: 700;
             font-size: 0.84rem;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
         }
 
         .tab-btn.active {
             background: #ffffff;
             color: var(--ink);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .spotlight-body {
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .spotlight-body.is-switching {
+            opacity: 0;
+            transform: translateY(6px);
         }
 
         .spotlight-body h3 {
@@ -342,6 +458,11 @@
             font-weight: 700;
             font-size: 0.88rem;
             text-decoration: none;
+            transition: gap 0.2s ease;
+        }
+
+        .spotlight-link:hover {
+            gap: 12px;
         }
 
         /* --- Sections --- */
@@ -388,6 +509,8 @@
         }
 
         .service-card {
+            position: relative;
+            overflow: hidden;
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -396,13 +519,45 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+                rgba(200, 155, 60, 0.12),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .service-card.digital-card::before {
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+                rgba(37, 99, 235, 0.1),
+                transparent 65%
+            );
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
         }
 
         .service-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.09);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.1);
             border-color: rgba(200, 155, 60, 0.45);
+        }
+
+        .service-card.digital-card:hover {
+            border-color: rgba(37, 99, 235, 0.35);
         }
 
         .card-top {
@@ -420,6 +575,11 @@
             align-items: center;
             justify-content: center;
             font-size: 1.4rem;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .service-card:hover .icon-badge {
+            transform: scale(1.08) rotate(-4deg);
         }
 
         .badge-gold {
@@ -483,10 +643,12 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            transition: color 0.2s ease, gap 0.2s ease;
         }
 
         .card-cta:hover {
             color: var(--blue);
+            gap: 13px;
         }
 
         /* --- Contact --- */
@@ -551,12 +713,12 @@
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .submit-btn:hover {
-            transform: translateY(-1px);
-            opacity: 0.96;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
         }
 
         #form-result {
@@ -596,10 +758,12 @@
             text-decoration: none;
             font-size: 0.9rem;
             margin-bottom: 9px;
+            transition: color 0.2s ease, transform 0.2s ease;
         }
 
         .footer-col a:hover {
             color: var(--gold-bright);
+            transform: translateX(3px);
         }
 
         .footer-bottom {
@@ -610,16 +774,32 @@
             color: rgba(255, 255, 255, 0.5);
         }
 
-        /* --- Reveal Animation --- */
+        /* --- Staggered Scroll Reveal --- */
         .reveal {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        .reveal.delay-1 { transition-delay: 0.12s; }
+        .reveal.delay-2 { transition-delay: 0.24s; }
 
         .reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         @media (max-width: 900px) {
@@ -650,6 +830,8 @@
 </head>
 <body>
 
+    <div class="scroll-progress" id="scroll-progress"></div>
+
     <header id="site-header">
         <div class="nav-container">
             <a href="#" class="logo-link">
@@ -670,13 +852,15 @@
     </header>
 
     <section class="hero">
+        <div class="hero-orb orb-gold"></div>
+        <div class="hero-orb orb-blue"></div>
         <div class="hero-grid-bg"></div>
         <div class="hero-inner">
             <div>
-                <div class="eyebrow"><i class="fa-solid fa-crown"></i> Encinas Official &bull; Dubai, UAE</div>
-                <h1>Dubai Real Estate &amp; <em>Odoo IT Solutions</em> Under One Brand.</h1>
-                <p><strong>Encinas Official</strong> connects buyers and investors with premier real estate opportunities in Dubai, while <strong>Encinas Digital</strong> delivers tailored Odoo implementations and modern IT solutions for growing businesses.</p>
-                <div class="hero-actions">
+                <div class="eyebrow hero-anim-1"><i class="fa-solid fa-crown"></i> Encinas Official &bull; Dubai, UAE</div>
+                <h1 class="hero-anim-2">Dubai Real Estate &amp; <em>Odoo IT Solutions</em> Under One Brand.</h1>
+                <p class="hero-anim-3"><strong>Encinas Official</strong> connects buyers and investors with premier real estate opportunities in Dubai, while <strong>Encinas Digital</strong> delivers tailored Odoo implementations and modern IT solutions for growing businesses.</p>
+                <div class="hero-actions hero-anim-4">
                     <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Start a Conversation</a>
                     <a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
                         <i class="fab fa-instagram"></i> @encinas.official
@@ -684,7 +868,7 @@
                 </div>
             </div>
 
-            <aside class="hero-panel" aria-label="Division overview">
+            <aside class="hero-panel hero-anim-panel" aria-label="Division overview">
                 <div class="division-tabs" role="tablist">
                     <button type="button" class="tab-btn active" data-division="realestate" role="tab" aria-selected="true">Encinas Official</button>
                     <button type="button" class="tab-btn" data-division="digital" role="tab" aria-selected="false">Encinas Digital</button>
@@ -712,7 +896,7 @@
         </div>
 
         <div class="services-grid">
-            <article class="service-card reveal">
+            <article class="service-card reveal delay-1">
                 <div>
                     <div class="card-top">
                         <div class="icon-badge badge-gold"><i class="fa-solid fa-building"></i></div>
@@ -729,7 +913,7 @@
                 <a href="#contact" class="card-cta" data-preset="Dubai Real Estate">Explore Dubai Real Estate <i class="fa-solid fa-arrow-right"></i></a>
             </article>
 
-            <article class="service-card reveal">
+            <article class="service-card digital-card reveal delay-2">
                 <div>
                     <div class="card-top">
                         <div class="icon-badge badge-blue"><i class="fa-solid fa-gears"></i></div>
@@ -755,7 +939,7 @@
             <p>Send your real estate or Odoo &amp; IT requirements directly to our inbox.</p>
         </div>
 
-        <div class="contact-box reveal">
+        <div class="contact-box reveal delay-1">
             <form id="contact-form">
                 <input type="hidden" name="access_key" value="15272cca-fefd-4fdc-85a4-2b9d71fc105b">
                 <input type="hidden" name="subject" value="New Inquiry from encinasofficial.com">
@@ -824,13 +1008,28 @@
     </footer>
 
     <script>
-        // Header scroll state
+        // Header scroll state & top reading progress bar
         const header = document.getElementById('site-header');
+        const progressBar = document.getElementById('scroll-progress');
+
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 24);
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${pct}%`;
         }, { passive: true });
 
-        // Division spotlight switcher
+        // Interactive cursor spotlight on division cards
+        document.querySelectorAll('.service-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Animated division spotlight switcher
         const divisions = {
             realestate: {
                 title: 'Dubai Real Estate Advisory',
@@ -861,6 +1060,7 @@
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => {
+                if (tab.classList.contains('active')) return;
                 tabs.forEach((t) => {
                     t.classList.remove('active');
                     t.setAttribute('aria-selected', 'false');
@@ -868,16 +1068,20 @@
                 tab.classList.add('active');
                 tab.setAttribute('aria-selected', 'true');
 
-                const d = divisions[tab.dataset.division];
-                spotlight.innerHTML = `
-                    <h3>${d.title}</h3>
-                    <p>${d.desc}</p>
-                    <ul class="spotlight-list">
-                        ${d.bullets.map((b) => `<li><i class="fa-solid fa-check"></i>${b}</li>`).join('')}
-                    </ul>
-                    <a href="#contact" class="spotlight-link" data-preset="${d.preset}">${d.ctaText} <i class="fa-solid fa-arrow-right"></i></a>
-                `;
-                bindPresetLinks();
+                spotlight.classList.add('is-switching');
+                setTimeout(() => {
+                    const d = divisions[tab.dataset.division];
+                    spotlight.innerHTML = `
+                        <h3>${d.title}</h3>
+                        <p>${d.desc}</p>
+                        <ul class="spotlight-list">
+                            ${d.bullets.map((b) => `<li><i class="fa-solid fa-check"></i>${b}</li>`).join('')}
+                        </ul>
+                        <a href="#contact" class="spotlight-link" data-preset="${d.preset}">${d.ctaText} <i class="fa-solid fa-arrow-right"></i></a>
+                    `;
+                    bindPresetLinks();
+                    spotlight.classList.remove('is-switching');
+                }, 180);
             });
         });
 
