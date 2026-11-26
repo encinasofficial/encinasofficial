@@ -3,595 +3,885 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encinas Official | IT Services, Dubai Real Estate & Performance Marketing</title>
-    <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>Encinas Official | Dubai Real Estate &amp; Odoo / IT Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --gold: #d97706;
-            --dark: #0f172a;
-            --light-bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #334155;
-            --text-muted: #64748b;
+            --ink: #070b14;
+            --ink-soft: #0e1627;
+            --surface: #f7f8fa;
+            --card: #ffffff;
+            --border: rgba(15, 23, 42, 0.08);
+            --text: #1e293b;
+            --muted: #64748b;
+            --gold: #c89b3c;
+            --gold-bright: #e0b65a;
+            --blue: #2563eb;
+            --blue-glow: rgba(37, 99, 235, 0.28);
+            --emerald: #059669;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            /* Background pattern + light color */
-            background-color: var(--light-bg);
-            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
-            background-size: 24px 24px;
-            color: var(--text-main);
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--surface);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
         }
 
-        /* --- Header & Navigation --- */
+        /* --- Header --- */
         header {
             position: fixed;
             top: 0;
+            left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid #e2e8f0;
             z-index: 1000;
+            background: rgba(7, 11, 20, 0.82);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(7, 11, 20, 0.96);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
         .nav-container {
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 12px 20px;
+            justify-content: space-between;
         }
 
-        /* Company Logo styling */
-        .logo-container {
+        .logo-link {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             text-decoration: none;
         }
 
         .logo-img {
-            height: 40px;
+            height: 38px;
             width: auto;
             object-fit: contain;
+            border-radius: 6px;
         }
 
-        .logo-text {
-            font-size: 1.4rem;
+        .logo-fallback {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), #8f6518);
+            color: var(--ink);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img.is-broken {
+            display: none;
+        }
+
+        .logo-img.is-broken + .logo-fallback {
+            display: flex;
+        }
+
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-wordmark strong {
+            color: #ffffff;
+            font-size: 1.05rem;
             font-weight: 800;
-            color: var(--dark);
-            letter-spacing: -0.5px;
+            letter-spacing: 0.12em;
         }
 
-        .logo-text span { color: var(--primary); }
+        .brand-wordmark span {
+            color: var(--gold-bright);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
 
         .nav-links {
             display: flex;
-            gap: 25px;
+            align-items: center;
+            gap: 28px;
             list-style: none;
         }
 
         .nav-links a {
+            color: rgba(255, 255, 255, 0.82);
             text-decoration: none;
-            color: var(--text-main);
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
+            transition: color 0.2s ease;
         }
 
-        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover {
+            color: var(--gold-bright);
+        }
 
-        /* --- Hero Section --- */
+        .nav-cta {
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--ink) !important;
+        }
+
+        /* --- Hero --- */
         .hero {
-            padding: 150px 20px 80px;
-            text-align: center;
-            background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 252, 0.8) 100%);
-            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(200, 155, 60, 0.16), transparent 45%),
+                        radial-gradient(circle at 15% 75%, rgba(37, 99, 235, 0.22), transparent 50%),
+                        linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 100%);
+            color: #ffffff;
+            padding: 152px 24px 96px;
+            overflow: hidden;
         }
 
-        .hero-container {
-            max-width: 850px;
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            max-width: 1180px;
             margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 48px;
+            align-items: center;
         }
 
-        .tagline {
-            display: inline-block;
-            background-color: #dbeafe;
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(200, 155, 60, 0.14);
+            border: 1px solid rgba(224, 182, 90, 0.35);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
             font-weight: 700;
-            margin-bottom: 20px;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
+            margin-bottom: 22px;
+            animation: floatBadge 4s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: var(--dark);
-            line-height: 1.25;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.6rem, 5vw, 4.1rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
             margin-bottom: 20px;
         }
 
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold-bright);
         }
 
-        .btn-group {
+        .hero p {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
             display: flex;
-            gap: 15px;
-            justify-content: center;
             flex-wrap: wrap;
+            gap: 14px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-        }
-
-        .btn-primary:hover { background-color: var(--primary-hover); }
-
-        .btn-insta {
-            background-color: #e1306c;
-            color: white;
-            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
-        }
-
-        .btn-insta:hover { background-color: #c12e5f; }
-
-        /* --- Quick Contact Info Bar --- */
-        .contact-bar {
-            background-color: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 20px;
-        }
-
-        .contact-bar-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 20px;
-            text-align: center;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .contact-item i {
-            font-size: 1.4rem;
-            color: var(--primary);
-        }
-
-        .contact-item div {
-            text-align: left;
-        }
-
-        .contact-item span {
-            display: block;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
+            gap: 10px;
+            padding: 13px 24px;
+            border-radius: 10px;
             font-weight: 700;
+            font-size: 0.94rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            cursor: pointer;
         }
 
-        .contact-item a, .contact-item p {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--dark);
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: var(--ink);
+            box-shadow: 0 10px 24px rgba(200, 155, 60, 0.28);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Hero Spotlight Card */
+        .hero-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 26px;
+            backdrop-filter: blur(12px);
+        }
+
+        .division-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(7, 11, 20, 0.65);
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.68);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--ink);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .spotlight-body h3 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .spotlight-body p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 16px;
+        }
+
+        .spotlight-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .spotlight-list i {
+            color: var(--gold-bright);
+            margin-right: 8px;
+        }
+
+        .spotlight-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 0.88rem;
             text-decoration: none;
         }
 
-        /* --- Services Section --- */
+        /* --- Sections --- */
         .section {
-            padding: 80px 20px;
-            max-width: 1100px;
+            max-width: 1180px;
             margin: 0 auto;
+            padding: 88px 24px;
         }
 
-        .section-title {
+        .section-head {
             text-align: center;
-            margin-bottom: 50px;
+            max-width: 660px;
+            margin: 0 auto 52px;
         }
 
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: var(--dark);
+        .section-head span {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--blue);
             margin-bottom: 10px;
         }
 
-        .section-title p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e2e8f0;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .icon-box {
-            width: 55px;
-            height: 55px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-
-        .icon-it { background: #dbeafe; color: var(--primary); }
-        .icon-realestate { background: #fef3c7; color: var(--gold); }
-        .icon-affiliate { background: #d1fae5; color: #10b981; }
-
-        .service-card h3 {
-            font-size: 1.35rem;
-            color: var(--dark);
+        .section-head h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.1rem, 3.8vw, 3rem);
+            color: var(--ink);
+            line-height: 1.15;
             margin-bottom: 12px;
         }
 
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            line-height: 1.6;
+        .section-head p {
+            color: var(--muted);
+            font-size: 1rem;
         }
 
-        .card-link {
+        /* --- Cards --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.09);
+            border-color: rgba(200, 155, 60, 0.45);
+        }
+
+        .icon-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+        }
+
+        .badge-gold {
+            background: rgba(200, 155, 60, 0.14);
+            color: #9a6b12;
+        }
+
+        .badge-blue {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--blue);
+        }
+
+        .badge-emerald {
+            background: rgba(5, 150, 105, 0.12);
+            color: var(--emerald);
+        }
+
+        .service-card h3 {
+            font-size: 1.28rem;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+        }
+
+        .card-cta {
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            color: var(--ink);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .link-it { color: var(--primary); }
-        .link-realestate { color: var(--gold); }
-        .link-affiliate { color: #10b981; }
+        .card-cta:hover {
+            color: var(--blue);
+        }
 
-        /* --- Contact Form Section --- */
-        .contact-section {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 40px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            max-width: 700px;
+        /* --- Contact --- */
+        .contact-box {
+            max-width: 740px;
             margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 40px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 7px;
         }
 
-        .form-group input, 
-        .form-group select, 
+        .form-group input,
+        .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 12px 16px;
+            padding: 12px 15px;
+            border-radius: 10px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.2s;
+            font-family: inherit;
+            font-size: 0.96rem;
+            color: var(--ink);
+            background: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-group input:focus, 
-        .form-group select:focus, 
+        .form-group input:focus,
+        .form-group select:focus,
         .form-group textarea:focus {
-            border-color: var(--primary);
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px var(--blue-glow);
         }
 
         .submit-btn {
             width: 100%;
-            background-color: var(--primary);
-            color: white;
             border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 1.05rem;
+            border-radius: 10px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--ink), #1e293b);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
         .submit-btn:hover {
-            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            opacity: 0.96;
         }
 
         #form-result {
-            margin-top: 15px;
+            margin-top: 14px;
             text-align: center;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.92rem;
         }
 
         /* --- Footer --- */
         footer {
-            background-color: var(--dark);
-            color: #94a3b8;
-            padding: 50px 20px 20px;
-            font-size: 0.9rem;
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.72);
+            padding: 60px 24px 24px;
         }
 
-        .footer-container {
-            max-width: 1100px;
+        .footer-inner {
+            max-width: 1180px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid #334155;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .footer-col h4 {
-            color: white;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 14px;
         }
 
-        .footer-col p, .footer-col a {
-            color: #94a3b8;
-            text-decoration: none;
+        .footer-col a,
+        .footer-col p {
             display: block;
-            margin-bottom: 8px;
-            transition: color 0.2s;
+            color: rgba(255, 255, 255, 0.68);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 9px;
         }
 
-        .footer-col a:hover { color: white; }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .social-links a {
-            font-size: 1.3rem;
-            color: white;
+        .footer-col a:hover {
+            color: var(--gold-bright);
         }
 
         .footer-bottom {
+            max-width: 1180px;
+            margin: 20px auto 0;
             text-align: center;
-            padding-top: 20px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.1rem; }
-            .nav-links { display: none; }
-            .contact-section { padding: 25px; }
-            .contact-bar-container { flex-direction: column; text-align: center; }
-            .contact-item { justify-content: center; }
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 124px 20px 72px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 26px 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header / Navbar -->
-    <header>
+    <header id="site-header">
         <div class="nav-container">
-            <a href="#" class="logo-container">
-                <!-- REPLACE 'logo.png' WITH YOUR LOGO IMAGE URL -->
-                <img src="encinaslogo.png" alt="Encinas Logo" class="logo-img"> -->
-                <div class="logo-text">ENCINAS<span>.</span></div>
+            <a href="#" class="logo-link">
+                <img src="encinaslogo.png" alt="Encinas Logo" class="logo-img" onerror="this.classList.add('is-broken')">
+                <div class="logo-fallback" aria-hidden="true">E</div>
+                <div class="brand-wordmark">
+                    <strong>ENCINAS</strong>
+                    <span>Official &amp; Digital</span>
+                </div>
             </a>
+
             <ul class="nav-links">
                 <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="#contact" class="nav-cta">Inquire Now</a></li>
             </ul>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-container">
-            <span class="tagline">Embrace the Future </span>
-            <h1>Digital Infrastructure, Luxury Real Estate & Performance Marketing</h1>
-            <p>Welcome to <strong>Encinas Official</strong>. We bridge the gap between technology solutions, premium property investments in Dubai, and high-converting global campaign management.</p>
-            <div class="btn-group">
-                <a href="#contact" class="btn btn-primary"><i class="fa-envelope far"></i> Get In Touch</a>
-                <a href="https://instagram.com/encinas.official" target="_blank" class="btn btn-insta">
-                    <i class="fab fa-instagram"></i> Follow @encinas.official
-                </a>
+        <div class="hero-grid-bg"></div>
+        <div class="hero-inner">
+            <div>
+                <div class="eyebrow"><i class="fa-solid fa-crown"></i> Encinas Official &bull; Dubai &amp; Global</div>
+                <h1>Property Advisory &amp; <em>Odoo Systems</em> Built for Scale.</h1>
+                <p>Unified under <strong>Encinas</strong>: <strong>Encinas Official</strong> connects buyers and investors with premier real estate in Dubai, while <strong>Encinas Digital</strong> delivers Odoo solutions, IT infrastructure, and growth campaigns.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Start a Conversation</a>
+                    <a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                        <i class="fab fa-instagram"></i> @encinas.official
+                    </a>
+                </div>
             </div>
+
+            <aside class="hero-panel" aria-label="Division overview">
+                <div class="division-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-division="realestate" role="tab" aria-selected="true">Encinas Official</button>
+                    <button type="button" class="tab-btn" data-division="digital" role="tab" aria-selected="false">Encinas Digital</button>
+                </div>
+
+                <div class="spotlight-body" id="division-spotlight">
+                    <h3>Dubai Real Estate Advisory</h3>
+                    <p>Curated off-plan opportunities, luxury residences, and investment guidance across Dubai.</p>
+                    <ul class="spotlight-list">
+                        <li><i class="fa-solid fa-check"></i> Off-plan launches &amp; high-yield properties</li>
+                        <li><i class="fa-solid fa-check"></i> Direct updates via @encinas.official</li>
+                        <li><i class="fa-solid fa-check"></i> Tailored buyer &amp; investor support</li>
+                    </ul>
+                    <a href="#contact" class="spotlight-link" data-preset="Dubai Real Estate">Request Property Info <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </aside>
         </div>
     </section>
 
-    <!-- Services Grid -->
     <section class="section" id="services">
-        <div class="section-title">
-            <h2>Core Services</h2>
-            <p>Explore what we offer across technology, real estate, and digital growth.</p>
+        <div class="section-head reveal">
+            <span>What We Deliver</span>
+            <h2>Two Focused Divisions, One Standard</h2>
+            <p>Clear positioning across real estate in Dubai, Odoo &amp; IT execution, and performance campaigns.</p>
         </div>
 
         <div class="services-grid">
-            
-            <div class="service-card">
+            <article class="service-card reveal">
                 <div>
-                    <div class="icon-box icon-it"><i class="fa-solid fa-code"></i></div>
-                    <h3>IT Services & Solutions</h3>
-                    <p>End-to-end IT infrastructure, custom software engineering, landing page optimization, and web architecture built for performance.</p>
+                    <div class="icon-badge badge-gold"><i class="fa-solid fa-building"></i></div>
+                    <h3>Encinas Official &mdash; Dubai Real Estate</h3>
+                    <p>Strategic guidance for buyers and investors exploring off-plan developments and prime residential properties across Dubai, UAE.</p>
                 </div>
-                <a href="#contact" class="card-link link-it">Inquire IT Services ➔</a>
-            </div>
+                <a href="#contact" class="card-cta" data-preset="Dubai Real Estate">Explore Real Estate <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
 
-            <div class="service-card">
+            <article class="service-card reveal">
                 <div>
-                    <div class="icon-box icon-realestate"><i class="fa-solid fa-building"></i></div>
-                    <h3>Real Estate Dubai</h3>
-                    <p>Connecting investors and buyers with high-ROI off-plan developments and luxury residential properties in Dubai, UAE.</p>
+                    <div class="icon-badge badge-blue"><i class="fa-solid fa-gears"></i></div>
+                    <h3>Encinas Digital &mdash; Odoo &amp; IT Services</h3>
+                    <p>Odoo setup, workflow customization, web engineering, and dependable IT infrastructure tailored for modern businesses.</p>
                 </div>
-                <a href="#contact" class="card-link link-realestate">Explore Properties ➔</a>
-            </div>
+                <a href="#contact" class="card-cta" data-preset="Odoo & IT Services">Inquire Odoo &amp; IT <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
 
-            <div class="service-card">
+            <article class="service-card reveal">
                 <div>
-                    <div class="icon-box icon-affiliate"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3>Affiliate Network</h3>
-                    <p>Strategic traffic generation, international campaign design, and targeted lead generation across global markets.</p>
+                    <div class="icon-badge badge-emerald"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Performance &amp; Digital Campaigns</h3>
+                    <p>High-converting landing pages, lead acquisition funnels, and targeted international campaign execution.</p>
                 </div>
-                <a href="https://encinasofficial.github.io/kelloggs-nz-voucher/" target="_blank" class="card-link link-affiliate">Active Pre-Landers ➔</a>
-            </div>
-
+                <a href="https://encinasofficial.github.io/kelloggs-nz-voucher/" target="_blank" rel="noopener noreferrer" class="card-cta">View Active Campaign <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </article>
         </div>
     </section>
 
-    <!-- Contact Form Section -->
     <section class="section" id="contact">
-        <div class="section-title">
-            <h2>Contact Us</h2>
-            <p>Send an inquiry directly to our inbox.</p>
+        <div class="section-head reveal">
+            <span>Direct Inquiry</span>
+            <h2>Work With Encinas</h2>
+            <p>Send your project or property requirements directly to our inbox.</p>
         </div>
 
-        <div class="contact-section">
+        <div class="contact-box reveal">
             <form id="contact-form">
-                <!-- REPLACE YOUR Web3Forms Key Below -->
+                <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY below with your Web3Forms key -->
                 <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
                 <input type="hidden" name="subject" value="New Inquiry from encinasofficial.com">
                 <input type="checkbox" name="botcheck" style="display: none;">
 
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone / WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+971 50 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service" name="service" required>
+                            <option value="Dubai Real Estate">Encinas Official &mdash; Dubai Real Estate</option>
+                            <option value="Odoo & IT Services">Encinas Digital &mdash; Odoo &amp; IT Services</option>
+                            <option value="Performance Marketing">Performance &amp; Digital Campaigns</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Your Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    <label for="message">Project or Property Details</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us what you are looking for..." required></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+971 50 000 0000">
-                </div>
-
-                <div class="form-group">
-                    <label for="service">Service Interested In</label>
-                    <select id="service" name="service" required>
-                        <option value="IT Services">IT Services & Development</option>
-                        <option value="Dubai Real Estate">Dubai Real Estate Investment</option>
-                        <option value="Affiliate Marketing">Affiliate Marketing</option>
-                        <option value="General Inquiry">General Inquiry</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Your Message</label>
-                    <textarea id="message" name="message" rows="5" placeholder="How can we help you?" required></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Send Message</button>
+                <button type="submit" class="submit-btn">Send Inquiry</button>
                 <div id="form-result"></div>
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <div class="footer-container">
+        <div class="footer-inner">
             <div class="footer-col">
-                <h4>ENCINAS </h4>
-                <p>Bridging technology, luxury investments, and performance marketing globally.</p>
-                <div class="social-links">
-                    <a href="https://instagram.com/encinas.official" target="_blank"><i class="fab fa-instagram"></i></a>
-                </div>
+                <h4>ENCINAS</h4>
+                <p>Dubai real estate advisory, Odoo &amp; IT services, and digital growth under one brand.</p>
+                <a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> @encinas.official</a>
             </div>
-
             <div class="footer-col">
-                <h4>Services</h4>
-                <a href="#services">IT Services</a>
-                <a href="#services">Real Estate Dubai</a>
-                <a href="#services">Affiliate Marketing</a>
+                <h4>Divisions</h4>
+                <a href="#services">Encinas Official (Real Estate)</a>
+                <a href="#services">Encinas Digital (Odoo &amp; IT)</a>
+                <a href="#contact">Contact Us</a>
             </div>
-
             <div class="footer-col">
-                <h4>Contact Details</h4>
+                <h4>Contact</h4>
                 <p><i class="fa-solid fa-envelope"></i> encinasofficial@gmail.com</p>
                 <p><i class="fa-solid fa-phone"></i> +971 52 402 1488</p>
                 <p><i class="fa-solid fa-location-dot"></i> Dubai, United Arab Emirates</p>
             </div>
         </div>
-
         <div class="footer-bottom">
             <p>&copy; 2026 encinasofficial.com. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Form Handling Script -->
     <script>
+        // Header scroll state
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 24);
+        }, { passive: true });
+
+        // Division spotlight switcher
+        const divisions = {
+            realestate: {
+                title: 'Dubai Real Estate Advisory',
+                desc: 'Curated off-plan opportunities, luxury residences, and investment guidance across Dubai.',
+                bullets: [
+                    'Off-plan launches & high-yield properties',
+                    'Direct updates via @encinas.official',
+                    'Tailored buyer & investor support'
+                ],
+                ctaText: 'Request Property Info',
+                preset: 'Dubai Real Estate'
+            },
+            digital: {
+                title: 'Odoo & IT Infrastructure',
+                desc: 'Practical Odoo workflows, custom web & software support, and campaign landing systems.',
+                bullets: [
+                    'Odoo configuration & business process setup',
+                    'Reliable IT & web development execution',
+                    'Conversion-focused digital funnels'
+                ],
+                ctaText: 'Inquire Odoo & IT',
+                preset: 'Odoo & IT Services'
+            }
+        };
+
+        const tabs = document.querySelectorAll('.tab-btn');
+        const spotlight = document.getElementById('division-spotlight');
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t) => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+
+                const d = divisions[tab.dataset.division];
+                spotlight.innerHTML = `
+                    <h3>${d.title}</h3>
+                    <p>${d.desc}</p>
+                    <ul class="spotlight-list">
+                        ${d.bullets.map((b) => `<li><i class="fa-solid fa-check"></i>${b}</li>`).join('')}
+                    </ul>
+                    <a href="#contact" class="spotlight-link" data-preset="${d.preset}">${d.ctaText} <i class="fa-solid fa-arrow-right"></i></a>
+                `;
+                bindPresetLinks();
+            });
+        });
+
+        // Pre-select service dropdown when clicking division CTAs
+        const serviceSelect = document.getElementById('service');
+        function bindPresetLinks() {
+            document.querySelectorAll('[data-preset]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    const val = el.getAttribute('data-preset');
+                    if ([...serviceSelect.options].some((opt) => opt.value === val)) {
+                        serviceSelect.value = val;
+                    }
+                });
+            });
+        }
+        bindPresetLinks();
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Contact form submission
         const form = document.getElementById('contact-form');
         const result = document.getElementById('form-result');
 
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(form);
-            const object = Object.fromEntries(formData);
-            const json = JSON.stringify(object);
+            const json = JSON.stringify(Object.fromEntries(formData));
 
-            result.style.color = "#64748b";
-            result.innerHTML = "Sending message...";
+            result.style.display = 'block';
+            result.style.color = '#64748b';
+            result.textContent = 'Sending message...';
 
             fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
@@ -602,24 +892,19 @@
                 body: json
             })
             .then(async (response) => {
-                let json = await response.json();
-                if (response.status == 200) {
-                    result.style.color = "#10b981";
-                    result.innerHTML = "Success! Your message has been sent.";
+                const data = await response.json();
+                if (response.status === 200) {
+                    result.style.color = '#059669';
+                    result.textContent = 'Success! Your message has been sent.';
+                    form.reset();
                 } else {
-                    result.style.color = "#ef4444";
-                    result.innerHTML = json.message;
+                    result.style.color = '#dc2626';
+                    result.textContent = data.message || 'Unable to send message.';
                 }
             })
-            .catch(error => {
-                result.style.color = "#ef4444";
-                result.innerHTML = "Something went wrong! Please try again.";
-            })
-            .then(function() {
-                form.reset();
-                setTimeout(() => {
-                    result.style.display = "none";
-                }, 5000);
+            .catch(() => {
+                result.style.color = '#dc2626';
+                result.textContent = 'Something went wrong! Please try again.';
             });
         });
     </script>
