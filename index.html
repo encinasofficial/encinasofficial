@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encinas Official | Dubai Real Estate &amp; Odoo / IT Services</title>
+    <title>Encinas Official | Dubai Real Estate &amp; Odoo IT Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
             --gold-bright: #e0b65a;
             --blue: #2563eb;
             --blue-glow: rgba(37, 99, 235, 0.28);
-            --emerald: #059669;
         }
 
         * {
@@ -59,7 +58,7 @@
         }
 
         .nav-container {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 14px 24px;
             display: flex;
@@ -181,7 +180,7 @@
 
         .hero-inner {
             position: relative;
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.25fr 0.75fr;
@@ -347,7 +346,7 @@
 
         /* --- Sections --- */
         .section {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 88px 24px;
         }
@@ -381,18 +380,18 @@
             font-size: 1rem;
         }
 
-        /* --- Cards --- */
+        /* --- Two-Column Divisions Grid --- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px;
         }
 
         .service-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
+            border-radius: 20px;
+            padding: 36px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -406,15 +405,21 @@
             border-color: rgba(200, 155, 60, 0.45);
         }
 
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
         .icon-badge {
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
-            margin-bottom: 20px;
+            font-size: 1.4rem;
         }
 
         .badge-gold {
@@ -427,27 +432,53 @@
             color: var(--blue);
         }
 
-        .badge-emerald {
-            background: rgba(5, 150, 105, 0.12);
-            color: var(--emerald);
+        .division-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: var(--ink);
         }
 
         .service-card h3 {
-            font-size: 1.28rem;
+            font-size: 1.42rem;
             color: var(--ink);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .service-card p {
             color: var(--muted);
-            font-size: 0.95rem;
-            margin-bottom: 22px;
+            font-size: 0.97rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-bottom: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        .feature-list i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .feature-list.blue-checks i {
+            color: var(--blue);
         }
 
         .card-cta {
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.94rem;
             color: var(--ink);
             display: inline-flex;
             align-items: center;
@@ -543,7 +574,7 @@
         }
 
         .footer-inner {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -572,7 +603,7 @@
         }
 
         .footer-bottom {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 20px auto 0;
             text-align: center;
             font-size: 0.84rem;
@@ -592,7 +623,8 @@
         }
 
         @media (max-width: 900px) {
-            .hero-inner {
+            .hero-inner,
+            .services-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -630,7 +662,7 @@
             </a>
 
             <ul class="nav-links">
-                <li><a href="#services">Services</a></li>
+                <li><a href="#services">Divisions</a></li>
                 <li><a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                 <li><a href="#contact" class="nav-cta">Inquire Now</a></li>
             </ul>
@@ -641,9 +673,9 @@
         <div class="hero-grid-bg"></div>
         <div class="hero-inner">
             <div>
-                <div class="eyebrow"><i class="fa-solid fa-crown"></i> Encinas Official &bull; Dubai &amp; Global</div>
-                <h1>Property Advisory &amp; <em>Odoo Systems</em> Built for Scale.</h1>
-                <p>Unified under <strong>Encinas</strong>: <strong>Encinas Official</strong> connects buyers and investors with premier real estate in Dubai, while <strong>Encinas Digital</strong> delivers Odoo solutions, IT infrastructure, and growth campaigns.</p>
+                <div class="eyebrow"><i class="fa-solid fa-crown"></i> Encinas Official &bull; Dubai, UAE</div>
+                <h1>Dubai Real Estate &amp; <em>Odoo IT Solutions</em> Under One Brand.</h1>
+                <p><strong>Encinas Official</strong> connects buyers and investors with premier real estate opportunities in Dubai, while <strong>Encinas Digital</strong> delivers tailored Odoo implementations and modern IT solutions for growing businesses.</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Start a Conversation</a>
                     <a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
@@ -663,8 +695,8 @@
                     <p>Curated off-plan opportunities, luxury residences, and investment guidance across Dubai.</p>
                     <ul class="spotlight-list">
                         <li><i class="fa-solid fa-check"></i> Off-plan launches &amp; high-yield properties</li>
-                        <li><i class="fa-solid fa-check"></i> Direct updates via @encinas.official</li>
-                        <li><i class="fa-solid fa-check"></i> Tailored buyer &amp; investor support</li>
+                        <li><i class="fa-solid fa-check"></i> Property updates via @encinas.official</li>
+                        <li><i class="fa-solid fa-check"></i> Tailored buyer &amp; investor guidance</li>
                     </ul>
                     <a href="#contact" class="spotlight-link" data-preset="Dubai Real Estate">Request Property Info <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -674,37 +706,44 @@
 
     <section class="section" id="services">
         <div class="section-head reveal">
-            <span>What We Deliver</span>
-            <h2>Two Focused Divisions, One Standard</h2>
-            <p>Clear positioning across real estate in Dubai, Odoo &amp; IT execution, and performance campaigns.</p>
+            <span>Our Divisions</span>
+            <h2>Two Focused Pillars of Encinas</h2>
+            <p>Dedicated expertise across Dubai property advisory and Odoo-powered business technology.</p>
         </div>
 
         <div class="services-grid">
             <article class="service-card reveal">
                 <div>
-                    <div class="icon-badge badge-gold"><i class="fa-solid fa-building"></i></div>
-                    <h3>Encinas Official &mdash; Dubai Real Estate</h3>
-                    <p>Strategic guidance for buyers and investors exploring off-plan developments and prime residential properties across Dubai, UAE.</p>
+                    <div class="card-top">
+                        <div class="icon-badge badge-gold"><i class="fa-solid fa-building"></i></div>
+                        <span class="division-tag">Encinas Official</span>
+                    </div>
+                    <h3>Dubai Real Estate</h3>
+                    <p>Connecting local and international buyers with off-plan developments, residential properties, and high-ROI investment opportunities in Dubai, UAE.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Off-plan &amp; ready residential properties</li>
+                        <li><i class="fa-solid fa-check"></i> Investment selection &amp; market insights</li>
+                        <li><i class="fa-solid fa-check"></i> Direct consultation &amp; viewing coordination</li>
+                    </ul>
                 </div>
-                <a href="#contact" class="card-cta" data-preset="Dubai Real Estate">Explore Real Estate <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="card-cta" data-preset="Dubai Real Estate">Explore Dubai Real Estate <i class="fa-solid fa-arrow-right"></i></a>
             </article>
 
             <article class="service-card reveal">
                 <div>
-                    <div class="icon-badge badge-blue"><i class="fa-solid fa-gears"></i></div>
-                    <h3>Encinas Digital &mdash; Odoo &amp; IT Services</h3>
-                    <p>Odoo setup, workflow customization, web engineering, and dependable IT infrastructure tailored for modern businesses.</p>
+                    <div class="card-top">
+                        <div class="icon-badge badge-blue"><i class="fa-solid fa-gears"></i></div>
+                        <span class="division-tag">Encinas Digital</span>
+                    </div>
+                    <h3>Odoo &amp; IT Solutions</h3>
+                    <p>End-to-end Odoo ERP setup, custom workflow automation, web development, and dependable IT solutions built to streamline operations.</p>
+                    <ul class="feature-list blue-checks">
+                        <li><i class="fa-solid fa-check"></i> Odoo implementation, modules &amp; customization</li>
+                        <li><i class="fa-solid fa-check"></i> Custom websites &amp; software engineering</li>
+                        <li><i class="fa-solid fa-check"></i> Ongoing technical support &amp; IT consulting</li>
+                    </ul>
                 </div>
-                <a href="#contact" class="card-cta" data-preset="Odoo & IT Services">Inquire Odoo &amp; IT <i class="fa-solid fa-arrow-right"></i></a>
-            </article>
-
-            <article class="service-card reveal">
-                <div>
-                    <div class="icon-badge badge-emerald"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3>Performance &amp; Digital Campaigns</h3>
-                    <p>High-converting landing pages, lead acquisition funnels, and targeted international campaign execution.</p>
-                </div>
-                <a href="https://encinasofficial.github.io/kelloggs-nz-voucher/" target="_blank" rel="noopener noreferrer" class="card-cta">View Active Campaign <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#contact" class="card-cta" data-preset="Odoo & IT Solutions">Inquire Odoo &amp; IT Solutions <i class="fa-solid fa-arrow-right"></i></a>
             </article>
         </div>
     </section>
@@ -713,7 +752,7 @@
         <div class="section-head reveal">
             <span>Direct Inquiry</span>
             <h2>Work With Encinas</h2>
-            <p>Send your project or property requirements directly to our inbox.</p>
+            <p>Send your real estate or Odoo &amp; IT requirements directly to our inbox.</p>
         </div>
 
         <div class="contact-box reveal">
@@ -740,11 +779,10 @@
                         <input type="tel" id="phone" name="phone" placeholder="+971 50 000 0000">
                     </div>
                     <div class="form-group">
-                        <label for="service">Service Needed</label>
+                        <label for="service">Service Interested In</label>
                         <select id="service" name="service" required>
                             <option value="Dubai Real Estate">Encinas Official &mdash; Dubai Real Estate</option>
-                            <option value="Odoo & IT Services">Encinas Digital &mdash; Odoo &amp; IT Services</option>
-                            <option value="Performance Marketing">Performance &amp; Digital Campaigns</option>
+                            <option value="Odoo & IT Solutions">Encinas Digital &mdash; Odoo &amp; IT Solutions</option>
                             <option value="General Inquiry">General Inquiry</option>
                         </select>
                     </div>
@@ -765,7 +803,7 @@
         <div class="footer-inner">
             <div class="footer-col">
                 <h4>ENCINAS</h4>
-                <p>Dubai real estate advisory, Odoo &amp; IT services, and digital growth under one brand.</p>
+                <p>Dubai real estate advisory and Odoo IT solutions unified under one brand.</p>
                 <a href="https://instagram.com/encinas.official" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> @encinas.official</a>
             </div>
             <div class="footer-col">
@@ -800,22 +838,22 @@
                 desc: 'Curated off-plan opportunities, luxury residences, and investment guidance across Dubai.',
                 bullets: [
                     'Off-plan launches & high-yield properties',
-                    'Direct updates via @encinas.official',
-                    'Tailored buyer & investor support'
+                    'Property updates via @encinas.official',
+                    'Tailored buyer & investor guidance'
                 ],
                 ctaText: 'Request Property Info',
                 preset: 'Dubai Real Estate'
             },
             digital: {
-                title: 'Odoo & IT Infrastructure',
-                desc: 'Practical Odoo workflows, custom web & software support, and campaign landing systems.',
+                title: 'Odoo & IT Solutions',
+                desc: 'End-to-end Odoo ERP setup, custom workflow automation, and reliable IT engineering.',
                 bullets: [
-                    'Odoo configuration & business process setup',
-                    'Reliable IT & web development execution',
-                    'Conversion-focused digital funnels'
+                    'Odoo implementation, modules & customization',
+                    'Custom web & software development',
+                    'Ongoing technical support & IT consulting'
                 ],
-                ctaText: 'Inquire Odoo & IT',
-                preset: 'Odoo & IT Services'
+                ctaText: 'Inquire Odoo & IT Solutions',
+                preset: 'Odoo & IT Solutions'
             }
         };
 
